@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thermo-wavelet-chronos-cache"
+version = "0.1.0"
+description = "OSS Apache-2.0 Thermodynamic Boltzmann Cache, Chronos Hazard-Decay TTL Memoizer, Haar Wavelet Telemetry Compressor, and SNR Task/Prompt Filter with Pure Safe Rust core and Python fallback."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = []
+authors = [
+    { name = "TOKQOR Systems" }
+]
+keywords = ["cache", "boltzmann", "wavelet", "haar", "chronos", "snr", "mcp", "rust"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Rust",
+]
+
+[project.scripts]
+thermo-wavelet-chronos-cache = "thermo_wavelet_chronos_cache.cli:main"
+thermo-wavelet-chronos-cache-mcp = "thermo_wavelet_chronos_cache.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
