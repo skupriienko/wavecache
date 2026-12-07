@@ -10,3 +10,8 @@ rust/target/
 *.so
 *.dylib
 *.dll
+
+.hypothesis/
+target/
+.coverage
+.env

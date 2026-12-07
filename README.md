@@ -1,37 +1,81 @@
 # thermo-wavelet-chronos-cache
 
-Zero-dependency OSS Apache-2.0 toolkit consolidating four context and telemetry optimization engines with a Pure Safe Rust core (`#![forbid(unsafe_code)]`) and full Python fallback parity:
+[![CI](https://github.com/skupriienko/thermo-wavelet-chronos-cache/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/thermo-wavelet-chronos-cache/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) ![Rust Core](https://img.shields.io/badge/rust-pure%20safe%20core-orange.svg)
 
-1. **Thermodynamic Cache (#188)** — Boltzmann free-energy KV/context eviction policy (`F = E - T * S`) with numerically stable log-sum-exp weights.
-2. **Chronos Cache (#251)** — Proactive CLI-output TTL memoizer with Weibull/exponential hazard decay (`S(t) = exp(-(t / ttl)^k)`) and fresh/refresh/expired states.
-3. **Wave Compressor (#187)** — Multi-level 1D Haar discrete wavelet transform (DWT/IDWT) with hard/soft coefficient thresholding for telemetry and context compression.
-4. **SNR Filter (#155)** — Signal-to-Noise Ratio task/prompt filter combining Shannon entropy, lexical density, boilerplate suppression, and task relevance.
+Zero-dependency thermodynamic KV eviction, Weibull-decay TTL memoizer, Haar wavelet compressor, and SNR prompt filter with Pure Safe Rust core.
 
-## Quick Start
+## Why It Exists & Architecture
 
-```bash
-# Run CLI subcommands without installation via PYTHONPATH=src
-PYTHONPATH=src python -m thermo_wavelet_chronos_cache.cli thermo-evict --capacity 1024 --input entries.json
-PYTHONPATH=src python -m thermo_wavelet_chronos_cache.cli chronos-probe --ttl 60 --age 45 --shape 1.5
-PYTHONPATH=src python -m thermo_wavelet_chronos_cache.cli wave-compress --threshold 0.2 --input signal.json
-PYTHONPATH=src python -m thermo_wavelet_chronos_cache.cli snr-filter --min-snr 0.35 --query "cache eviction" --input prompt.txt
+Long-context agent loops waste tokens and latency on stale CLI outputs, noisy prompts, and naive LRU caches. `thermo-wavelet-chronos-cache` combines Boltzmann free-energy eviction, Weibull hazard TTL decay, Haar discrete wavelet series compression, and Signal-to-Noise Ratio prompt filtering with a Pure Safe Rust core.
 
-# Start Stdio MCP Server (protocolVersion 2026-07-28)
-PYTHONPATH=src python -m thermo_wavelet_chronos_cache.mcp_server
-```
+### Module Layout
 
-## Rust Core
+- `thermo.py` — Boltzmann free-energy context/KV eviction policy.
+- `chronos.py` — Proactive CLI-output TTL memoizer with Weibull hazard decay.
+- `wavelet.py` — Haar discrete wavelet telemetry and context compressor.
+- `snr.py` — Signal-to-Noise Ratio task and prompt filter.
+- `rust_core/` — Pure Safe Rust worker with pure-Python fallback parity.
+
+## Installation
 
 ```bash
-cd rust && cargo test
+pip install "git+https://github.com/skupriienko/thermo-wavelet-chronos-cache.git"
 ```
 
-All Rust modules enforce `#![forbid(unsafe_code)]` with zero external crate dependencies.
+Optional Pure Safe Rust worker build (falls back to exact-parity pure Python automatically if not built):
+
+```bash
+cargo build --manifest-path rust/Cargo.toml --release
+```
+
+## Quickstart
+
+### CLI
+
+```bash
+thermo-wavelet-chronos-cache thermo-evict --input entries.json
+thermo-wavelet-chronos-cache wave-compress --input series.json
+thermo-wavelet-chronos-cache pipeline-audit --input bundle.json
+```
+
+Available CLI subcommands: `thermo-evict`, `chronos-probe`, `wave-compress`, `snr-filter`, `pipeline-audit`.
+
+### Python API
+
+```python
+from thermo_wavelet_chronos_cache.wavelet import compress_haar
+from thermo_wavelet_chronos_cache.snr import filter_snr
+
+print(compress_haar([1.0, 2.0, 3.0, 4.0]))
+print(filter_snr("Error: timeout at line 42\n\n\n"))
+```
+
+### MCP Server (Stdio JSON-RPC 2.0)
+
+```json
+{
+  "mcpServers": {
+    "thermo-wavelet-chronos-cache": {
+      "command": "thermo-wavelet-chronos-cache-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+Exposed MCP tools: `thermo_evict_cache`, `chronos_probe_ttl`, `wave_compress_series`, `snr_filter_prompt`, `cache_pipeline_audit`.
+
+All MCP tools communicate over newline-delimited JSON-RPC 2.0 on `stdio` with deterministic outputs and zero external network calls.
 
 ## Development & Verification
 
 ```bash
-PYTHONPATH=src pytest -W error
-ruff check .
-mypy --strict src
+pytest -q
+cargo test --manifest-path rust/Cargo.toml -q
 ```
+
+See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+
+## License
+
+Licensed under **Apache-2.0**. See [LICENSE](LICENSE) for details.

@@ -27,6 +27,12 @@ classifiers = [
 thermo-wavelet-chronos-cache = "thermo_wavelet_chronos_cache.cli:main"
 thermo-wavelet-chronos-cache-mcp = "thermo_wavelet_chronos_cache.mcp_server:main"
 
+[project.urls]
+Homepage = "https://github.com/skupriienko/thermo-wavelet-chronos-cache"
+Repository = "https://github.com/skupriienko/thermo-wavelet-chronos-cache.git"
+Interactive_Lab = "https://skupriienko.github.io/thermo-wavelet-chronos-cache/"
+Issues = "https://github.com/skupriienko/thermo-wavelet-chronos-cache/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
