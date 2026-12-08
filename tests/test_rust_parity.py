@@ -7,7 +7,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from thermo_wavelet_chronos_cache import (
+from wavecache import (
     chronos_probe,
     snr_score_line,
     wave_compress,

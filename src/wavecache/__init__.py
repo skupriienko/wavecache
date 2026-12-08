@@ -1,4 +1,4 @@
-"""thermo-wavelet-chronos-cache: Thermodynamic, Chronos, Haar Wavelet, and SNR toolkit."""
+"""wavecache: Thermodynamic, Chronos, Haar Wavelet, and SNR toolkit."""
 from __future__ import annotations
 
 from .chronos import ChronosCache, ChronosEntry, ChronosProbeResult, chronos_probe
@@ -27,3 +27,5 @@ __all__ = [
     "wave_compress",
     "wave_decompress",
 ]
+
+__version__ = "0.1.1"

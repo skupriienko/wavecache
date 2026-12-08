@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import math
 
-from thermo_wavelet_chronos_cache import (
+from wavecache import (
     ChronosCache,
     ThermodynamicCache,
     ThermoEntry,

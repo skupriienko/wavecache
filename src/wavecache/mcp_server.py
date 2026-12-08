@@ -11,8 +11,8 @@ from .snr import snr_filter_lines
 from .thermo import thermo_evict
 from .wavelet import wave_compress, wave_decompress
 
-SERVER_NAME = "thermo-wavelet-chronos-cache-mcp"
-SERVER_VERSION = "0.1.0"
+SERVER_NAME = "wavecache-mcp"
+SERVER_VERSION = "0.1.1"
 PROTOCOL_VERSION = "2026-07-28"
 MAX_STDIN_LINE_BYTES = 4_194_304
 
@@ -260,7 +260,7 @@ def serve_stdio(stdin: TextIO | None = None, stdout: TextIO | None = None) -> in
 
 
 def main() -> int:
-    """Entrypoint for thermo-wavelet-chronos-cache-mcp."""
+    """Entrypoint for wavecache-mcp."""
     return serve_stdio()
 
 

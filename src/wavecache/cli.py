@@ -1,4 +1,4 @@
-"""CLI entrypoint for thermo-wavelet-chronos-cache."""
+"""CLI entrypoint for wavecache."""
 from __future__ import annotations
 
 import argparse
@@ -29,7 +29,7 @@ def _read_text_input(path: str) -> str:
 def build_parser() -> argparse.ArgumentParser:
     """Build argument parser for CLI subcommands."""
     parser = argparse.ArgumentParser(
-        prog="thermo-wavelet-chronos-cache",
+        prog="wavecache",
         description=(
             "Thermodynamic Boltzmann Cache, Chronos Hazard-Decay TTL, "
             "Haar Wavelet Compressor, and SNR Prompt Filter."

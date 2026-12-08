@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 import random
 
-from thermo_wavelet_chronos_cache import (
+from wavecache import (
     ThermoEntry,
     chronos_probe,
     snr_score_line,

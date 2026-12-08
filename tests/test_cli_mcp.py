@@ -5,8 +5,8 @@ import io
 import json
 from pathlib import Path
 
-from thermo_wavelet_chronos_cache.cli import main as cli_main
-from thermo_wavelet_chronos_cache.mcp_server import (
+from wavecache.cli import main as cli_main
+from wavecache.mcp_server import (
     MAX_STDIN_LINE_BYTES,
     PROTOCOL_VERSION,
     serve_stdio,

@@ -3,15 +3,15 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "thermo-wavelet-chronos-cache"
-version = "0.1.0"
-description = "OSS Apache-2.0 Thermodynamic Boltzmann Cache, Chronos Hazard-Decay TTL Memoizer, Haar Wavelet Telemetry Compressor, and SNR Task/Prompt Filter with Pure Safe Rust core and Python fallback."
+name = "wavecache"
+version = "0.1.1"
+description = "Stop burning LLM context tokens and waiting on stale CLI outputs: Boltzmann free-energy eviction, Weibull hazard TTL memoization, Haar wavelet telemetry compression, and SNR prompt filtering with a Pure Safe Rust core."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
 dependencies = []
 authors = [
-    { name = "TOKQOR Systems" }
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
 ]
 keywords = ["cache", "boltzmann", "wavelet", "haar", "chronos", "snr", "mcp", "rust"]
 classifiers = [
@@ -24,14 +24,14 @@ classifiers = [
 ]
 
 [project.scripts]
-thermo-wavelet-chronos-cache = "thermo_wavelet_chronos_cache.cli:main"
-thermo-wavelet-chronos-cache-mcp = "thermo_wavelet_chronos_cache.mcp_server:main"
+wavecache = "wavecache.cli:main"
+wavecache-mcp = "wavecache.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/thermo-wavelet-chronos-cache"
-Repository = "https://github.com/skupriienko/thermo-wavelet-chronos-cache.git"
-Interactive_Lab = "https://skupriienko.github.io/thermo-wavelet-chronos-cache/"
-Issues = "https://github.com/skupriienko/thermo-wavelet-chronos-cache/issues"
+Homepage = "https://github.com/skupriienko/wavecache"
+Repository = "https://github.com/skupriienko/wavecache.git"
+Interactive_Lab = "https://skupriienko.github.io/wavecache/"
+Issues = "https://github.com/skupriienko/wavecache/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -53,3 +53,7 @@ strict = true
 python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/wavecache"]
+tests_dir = ["tests"]

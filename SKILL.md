@@ -1,9 +1,9 @@
 ---
-name: thermo-wavelet-chronos-cache
+name: wavecache
 description: OSS Apache-2.0 Thermodynamic Boltzmann Cache, Chronos Hazard-Decay TTL Memoizer, Haar Wavelet Telemetry Compressor, and SNR Prompt Filter with Pure Safe Rust core.
 ---
 
-# thermo-wavelet-chronos-cache
+# wavecache
 
 Optimize agent context budgets, memoize CLI outputs with proactive hazard-decay refresh, compress numeric telemetry via Haar wavelets, and filter noisy prompts/logs by Signal-to-Noise Ratio with zero runtime dependencies.
 
@@ -11,19 +11,19 @@ Optimize agent context budgets, memoize CLI outputs with proactive hazard-decay 
 
 ```bash
 # Boltzmann free-energy cache eviction
-thermo-wavelet-chronos-cache thermo-evict --capacity 1024 --temperature 1.0 --input entries.json
+wavecache thermo-evict --capacity 1024 --temperature 1.0 --input entries.json
 
 # Chronos TTL hazard-decay probe
-thermo-wavelet-chronos-cache chronos-probe --ttl 120 --age 90 --shape 1.5
+wavecache chronos-probe --ttl 120 --age 90 --shape 1.5
 
 # Haar DWT telemetry compression & reconstruction
-thermo-wavelet-chronos-cache wave-compress --levels 2 --threshold 0.15 --input series.json
+wavecache wave-compress --levels 2 --threshold 0.15 --input series.json
 
 # SNR task/prompt noise filter
-thermo-wavelet-chronos-cache snr-filter --min-snr 0.3 --query "eviction policy" --input prompt.txt
+wavecache snr-filter --min-snr 0.3 --query "eviction policy" --input prompt.txt
 
 # Start MCP stdio JSON-RPC 2.0 server (protocol 2026-07-28)
-thermo-wavelet-chronos-cache-mcp
+wavecache-mcp
 ```
 
 ## Consolidated Capabilities
