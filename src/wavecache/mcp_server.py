@@ -12,7 +12,7 @@ from .thermo import thermo_evict
 from .wavelet import wave_compress, wave_decompress
 
 SERVER_NAME = "wavecache-mcp"
-SERVER_VERSION = "0.1.1"
+SERVER_VERSION = "0.1.2"
 PROTOCOL_VERSION = "2026-07-28"
 MAX_STDIN_LINE_BYTES = 4_194_304
 

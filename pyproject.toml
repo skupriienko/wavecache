@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "wavecache"
-version = "0.1.1"
+version = "0.1.2"
 description = "Stop burning LLM context tokens and waiting on stale CLI outputs: Boltzmann free-energy eviction, Weibull hazard TTL memoization, Haar wavelet telemetry compression, and SNR prompt filtering with a Pure Safe Rust core."
 readme = "README.md"
 license = "Apache-2.0"
@@ -57,3 +57,6 @@ warn_unused_configs = true
 [tool.mutmut]
 paths_to_mutate = ["src/wavecache"]
 tests_dir = ["tests"]
+
+[tool.setuptools.package-data]
+wavecache = ["py.typed"]
