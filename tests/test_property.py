@@ -1,4 +1,5 @@
 """Property-based invariant tests for thermo, chronos, wavelet, and snr."""
+
 from __future__ import annotations
 
 import math

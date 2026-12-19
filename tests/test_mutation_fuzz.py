@@ -1,4 +1,5 @@
 """Mutation, boundary, and deterministic fuzz tests."""
+
 from __future__ import annotations
 
 import random
@@ -50,9 +51,6 @@ def test_fuzz_wavelet_threshold_compression_ratio() -> None:
 def test_fuzz_snr_arbitrary_strings() -> None:
     rng = random.Random(777)
     alphabet = "abcdefghijklmnopqrstuvwxyz0123456789 _-.,:;!?\t"
-    lines = [
-        "".join(rng.choice(alphabet) for _ in range(rng.randint(0, 80)))
-        for _ in range(50)
-    ]
+    lines = ["".join(rng.choice(alphabet) for _ in range(rng.randint(0, 80))) for _ in range(50)]
     res = snr_filter_lines(lines, query="cache telemetry", min_snr=0.4)
     assert len(res.kept_lines) + len(res.dropped_lines) == len(lines)

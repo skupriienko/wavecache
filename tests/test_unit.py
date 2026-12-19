@@ -1,4 +1,5 @@
 """Unit tests for thermo, chronos, wavelet, and snr modules."""
+
 from __future__ import annotations
 
 import math
